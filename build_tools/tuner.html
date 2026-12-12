@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Night Out - live settings</title>
+<style>
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #141a2e; color: #eee; margin: 0; padding: 0 16px 16px; }
+h1 { font-size: 18px; margin: 12px 0 2px; color: #ffd770; }
+.note { color: #9ab; font-size: 12px; margin-bottom: 6px; }
+h2 { font-size: 14px; color: #ffd770; margin: 16px 0 6px; border-bottom: 1px solid #334; padding-bottom: 3px; }
+.row { display: grid; grid-template-columns: 1fr 130px 72px; gap: 8px; align-items: center; margin: 5px 0; font-size: 13px; }
+.row input[type=number] { width: 66px; background: #0d1222; color: #fff; border: 1px solid #445; border-radius: 4px; padding: 2px 4px; }
+.row input[type=range] { width: 130px; }
+.unit { color: #9ab; font-size: 11px; }
+.bar { position: sticky; top: 0; background: #141a2e; padding: 8px 0; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid #334; }
+button { background: #2b3a66; color: #fff; border: 1px solid #4a5a90; border-radius: 5px; padding: 5px 9px; cursor: pointer; font-size: 12px; }
+button:hover { background: #3a4c82; }
+.status { font-size: 12px; color: #8f8; }
+.warn { color: #f99; font-size: 13px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="reset">Reset to defaults</button>
+  <button id="save">Save settings.json</button>
+  <button id="loadbtn">Load settings.json</button>
+  <input type="file" id="load" accept=".json,application/json" hidden>
+  <span class="status" id="status"></span>
+</div>
+<h1>A Night Out - live settings</h1>
+<div class="note">Changes go into the running game straight away. Save them as settings.json to keep them; put that file next to the game page (or load it here) next time.</div>
+<div id="list"></div>
+<script>
+const host = window.opener;
+
+function cfg() {
+  try { return host && host.GAME_SETTINGS; } catch (e) { return null; }
+}
+
+function flash(text) {
+  const st = document.getElementById('status');
+  st.textContent = text;
+  clearTimeout(flash.t);
+  flash.t = setTimeout(() => { st.textContent = ''; }, 2500);
+}
+
+function build() {
+  const c = cfg();
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  if (!c) {
+    const w = document.createElement('div');
+    w.className = 'warn';
+    w.textContent = "Open this window with the game's Settings button so it can talk to the running game.";
+    list.appendChild(w);
+    return;
+  }
+  let group = '';
+  c.settings.forEach((s) => {
+    if (s.group !== group) {
+      group = s.group;
+      const h = document.createElement('h2');
+      h.textContent = group;
+      list.appendChild(h);
+    }
+    const row = document.createElement('div');
+    row.className = 'row';
+    const lab = document.createElement('div');
+    lab.textContent = s.label + ' ';
+    if (s.unit) {
+      const u = document.createElement('span');
+      u.className = 'unit';
+      u.textContent = '(' + s.unit + ')';
+      lab.appendChild(u);
+    }
+    const rng = document.createElement('input');
+    rng.type = 'range';
+    const num = document.createElement('input');
+    num.type = 'number';
+    for (const el of [rng, num]) { el.min = s.min; el.max = s.max; el.step = s.step; el.value = s.value; }
+    const send = (raw) => {
+      const v = parseFloat(raw);
+      if (isNaN(v)) return;
+      rng.value = v;
+      num.value = v;
+      const o = {};
+      o[s.key] = v;
+      host.__applySettings(o);
+      flash('Applied: ' + s.label + ' = ' + v);
+    };
+    rng.oninput = () => send(rng.value);
+    num.onchange = () => send(num.value);
+    row.append(lab, rng, num);
+    list.appendChild(row);
+  });
+}
+
+document.getElementById('reset').onclick = () => {
+  if (!cfg()) return;
+  host.__loadSettingsObject(JSON.parse(JSON.stringify(host.GAME_SETTINGS_DEFAULT)));
+  build();
+  flash('Defaults restored');
+};
+document.getElementById('save').onclick = () => {
+  if (!cfg()) return;
+  const blob = new Blob([JSON.stringify(host.GAME_SETTINGS, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'settings.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  flash('Saved settings.json');
+};
+document.getElementById('loadbtn').onclick = () => document.getElementById('load').click();
+document.getElementById('load').onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f || !cfg()) return;
+  f.text().then((t) => {
+    try {
+      host.__loadSettingsObject(JSON.parse(t));
+      build();
+      flash('Loaded ' + f.name);
+    } catch (err) {
+      flash('That file is not valid settings JSON');
+    }
+  });
+};
+build();
+</script>
+</body>
+</html>

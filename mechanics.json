@@ -1,0 +1,963 @@
+{
+ "version": 1,
+ "values": [
+  {
+   "name": "level width",
+   "group": "world",
+   "value": 4,
+   "unit": "screen widths",
+   "source": "person's request"
+  },
+  {
+   "name": "level width metres",
+   "group": "world",
+   "value": 64,
+   "unit": "m",
+   "source": "person's request (4 x 16 m screens)"
+  },
+  {
+   "name": "screen width",
+   "group": "world",
+   "value": 1280,
+   "unit": "px",
+   "estimated": true
+  },
+  {
+   "name": "pixels per metre",
+   "group": "world",
+   "value": 80,
+   "unit": "px/m",
+   "estimated": true
+  },
+  {
+   "name": "background",
+   "group": "world",
+   "value": "cartoon European city",
+   "source": "person: cartoon-y European city background"
+  },
+  {
+   "name": "gravity",
+   "group": "movement",
+   "value": 9.81,
+   "unit": "m/s^2",
+   "source": "person: real-world gravity"
+  },
+  {
+   "name": "walk speed",
+   "group": "movement",
+   "value": 2.5,
+   "unit": "m/s",
+   "source": "person: walk faster (amount estimated); person confirmed the numbers in use are acceptable"
+  },
+  {
+   "name": "run speed",
+   "group": "movement",
+   "value": 5.0,
+   "unit": "m/s",
+   "source": "person confirmed the numbers in use are acceptable"
+  },
+  {
+   "name": "ground acceleration",
+   "group": "movement",
+   "value": 10.0,
+   "unit": "m/s^2",
+   "source": "person confirmed the numbers in use are acceptable"
+  },
+  {
+   "name": "ground friction",
+   "group": "movement",
+   "value": 14.0,
+   "unit": "m/s^2",
+   "source": "person confirmed the numbers in use are acceptable"
+  },
+  {
+   "name": "air control acceleration",
+   "group": "movement",
+   "value": 4.0,
+   "unit": "m/s^2",
+   "source": "person confirmed the numbers in use are acceptable"
+  },
+  {
+   "name": "max walkable slope",
+   "group": "movement",
+   "value": 50,
+   "unit": "deg",
+   "estimated": true
+  },
+  {
+   "name": "jump height",
+   "group": "movement",
+   "value": 1.1,
+   "unit": "m",
+   "source": "person confirmed the numbers in use are acceptable"
+  },
+  {
+   "name": "jump cut multiplier",
+   "group": "movement",
+   "value": 0.45,
+   "estimated": true
+  },
+  {
+   "name": "max fall speed",
+   "group": "movement",
+   "value": 20.0,
+   "unit": "m/s",
+   "estimated": true
+  },
+  {
+   "name": "coyote time",
+   "group": "movement",
+   "value": 0.1,
+   "unit": "s",
+   "estimated": true
+  },
+  {
+   "name": "jump buffer",
+   "group": "movement",
+   "value": 0.12,
+   "unit": "s",
+   "estimated": true
+  },
+  {
+   "name": "house storeys",
+   "group": "house",
+   "value": 2,
+   "source": "person: two story house"
+  },
+  {
+   "name": "house front wall",
+   "group": "house",
+   "value": false,
+   "source": "person: no front wall, inside visible"
+  },
+  {
+   "name": "house staircase",
+   "group": "house",
+   "value": "top floor to ground floor, 13 steps, 41 deg",
+   "source": "person: staircase inside the house (size estimated)"
+  },
+  {
+   "name": "house top floor height",
+   "group": "house",
+   "value": 2.6,
+   "unit": "m",
+   "estimated": true
+  },
+  {
+   "name": "house width",
+   "group": "house",
+   "value": 8.1,
+   "unit": "m",
+   "estimated": true
+  },
+  {
+   "name": "fountain screen",
+   "group": "fountain",
+   "value": 3,
+   "source": "person: fountain in the 3rd panel"
+  },
+  {
+   "name": "fountain position",
+   "group": "fountain",
+   "value": 40,
+   "unit": "m",
+   "estimated": true
+  },
+  {
+   "name": "fountain animated",
+   "group": "fountain",
+   "value": true,
+   "source": "person: animated fountain"
+  },
+  {
+   "name": "boxes on fountain",
+   "group": "fountain",
+   "value": false,
+   "source": "person: no boxes on it"
+  },
+  {
+   "name": "boxes walk-through from the side",
+   "group": "boxes",
+   "value": true,
+   "source": "person: walk through boxes but jump on top"
+  },
+  {
+   "name": "boxes landable on top",
+   "group": "boxes",
+   "value": true,
+   "source": "person's request"
+  },
+  {
+   "name": "box count",
+   "group": "boxes",
+   "value": 7,
+   "source": "person: no boxes around the houses"
+  },
+  {
+   "name": "move left / right",
+   "group": "controls",
+   "value": "A / D or Left / Right arrows",
+   "source": "person: WASD or arrow keys"
+  },
+  {
+   "name": "jump",
+   "group": "controls",
+   "value": "W, Up arrow or Space",
+   "source": "person: WASD or arrow keys"
+  },
+  {
+   "name": "run",
+   "group": "controls",
+   "value": "hold Shift",
+   "estimated": true
+  },
+  {
+   "name": "restart",
+   "group": "controls",
+   "value": "R",
+   "estimated": true
+  },
+  {
+   "name": "camera follow speed",
+   "group": "camera",
+   "value": 6.0,
+   "estimated": true
+  },
+  {
+   "name": "camera vertical",
+   "group": "camera",
+   "value": "fixed",
+   "estimated": true
+  },
+  {
+   "name": "player height",
+   "group": "player",
+   "value": 1.35,
+   "unit": "m",
+   "source": "person: character should be shorter (amount estimated)"
+  },
+  {
+   "name": "player width",
+   "group": "player",
+   "value": 0.34,
+   "unit": "m",
+   "estimated": true
+  },
+  {
+   "name": "player start",
+   "group": "player",
+   "value": "awake, standing by his bed on the top floor (after the title screen)",
+   "source": "person: no sleeping or waking"
+  },
+  {
+   "name": "light fade time",
+   "group": "sleep",
+   "value": 0.7,
+   "unit": "s",
+   "estimated": true
+  },
+  {
+   "name": "bedroom lit while awake",
+   "group": "sleep",
+   "value": "yes, at 50% of the old brightness",
+   "source": "person"
+  },
+  {
+   "name": "kitchen lit",
+   "group": "house",
+   "value": true,
+   "source": "person: the kitchen should be lit"
+  },
+  {
+   "name": "time of day",
+   "group": "world",
+   "value": "night",
+   "source": "person: setting should be at night"
+  },
+  {
+   "name": "grandma pacing in kitchen",
+   "group": "grandma",
+   "value": true,
+   "source": "person: stick figure grandma pacing back and forth in the kitchen"
+  },
+  {
+   "name": "grandma height",
+   "group": "grandma",
+   "value": 1.55,
+   "unit": "m",
+   "estimated": true
+  },
+  {
+   "name": "grandma speed",
+   "group": "grandma",
+   "value": 0.7,
+   "unit": "m/s",
+   "estimated": true
+  },
+  {
+   "name": "grandma pacing range",
+   "group": "grandma",
+   "value": "0.8-3.9 m",
+   "estimated": true
+  },
+  {
+   "name": "grandma pause at each end",
+   "group": "grandma",
+   "value": 1.2,
+   "unit": "s",
+   "estimated": true
+  },
+  {
+   "name": "stairs from the ground floor",
+   "group": "house",
+   "value": "walk up from the bottom (no jump); crouch to walk underneath into the kitchen",
+   "source": "person: shouldn't have to jump at the stairs"
+  },
+  {
+   "name": "street lamps",
+   "group": "world",
+   "value": 6,
+   "source": "person: about 15% fewer street lights (was 7)"
+  },
+  {
+   "name": "darkness away from lights",
+   "group": "lighting",
+   "value": "ambient 0.26/0.27/0.40",
+   "source": "person: bigger difference between lit and dark"
+  },
+  {
+   "name": "upstairs light brightness",
+   "group": "lighting",
+   "value": 0.5,
+   "unit": "x previous",
+   "source": "person: about 50% as bright"
+  },
+  {
+   "name": "kitchen light energy",
+   "group": "lighting",
+   "value": 1.0,
+   "estimated": true
+  },
+  {
+   "name": "street light energy",
+   "group": "lighting",
+   "value": 1.05,
+   "estimated": true
+  },
+  {
+   "name": "street light size",
+   "group": "lighting",
+   "value": 310,
+   "unit": "px radius",
+   "source": "person: 15% wider (was 270)"
+  },
+  {
+   "name": "in-the-light distance from a lamp",
+   "group": "lighting",
+   "value": 2.3,
+   "unit": "m",
+   "source": "person: 15% wider (was 2.0)"
+  },
+  {
+   "name": "beer bottles",
+   "group": "beer",
+   "value": 15,
+   "source": "person: 15 small beer bottles on the ground"
+  },
+  {
+   "name": "drink key",
+   "group": "controls",
+   "value": "X (next to a bottle)",
+   "source": "person: drinks a beer by the x key"
+  },
+  {
+   "name": "drink reach",
+   "group": "beer",
+   "value": 0.5,
+   "unit": "m",
+   "estimated": true
+  },
+  {
+   "name": "beers to fill the bladder",
+   "group": "beer",
+   "value": 5,
+   "source": "person"
+  },
+  {
+   "name": "bladder drop per step",
+   "group": "beer",
+   "value": 0.5,
+   "unit": "beers",
+   "source": "person: 1/2 a beer lower"
+  },
+  {
+   "name": "bladder drop interval",
+   "group": "beer",
+   "value": "random 4-8 s",
+   "source": "person: drunkenness decays slower (was 2-5 s; 4-8 s estimated)"
+  },
+  {
+   "name": "harder to control from",
+   "group": "beer",
+   "value": 0.1,
+   "unit": "of full",
+   "source": "person: fewer drinks to get drunk (first beer already shows; 0.1 estimated)"
+  },
+  {
+   "name": "sway strength at full",
+   "group": "beer",
+   "value": 0.85,
+   "estimated": true
+  },
+  {
+   "name": "acceleration at full",
+   "group": "beer",
+   "value": 0.45,
+   "unit": "x normal",
+   "estimated": true
+  },
+  {
+   "name": "stumbles per second at full",
+   "group": "beer",
+   "value": 0.35,
+   "estimated": true
+  },
+  {
+   "name": "when full",
+   "group": "beer",
+   "value": "can't stand; gauge empties in steps",
+   "source": "person"
+  },
+  {
+   "name": "emptying step when down",
+   "group": "beer",
+   "value": 0.5,
+   "unit": "beers",
+   "estimated": true
+  },
+  {
+   "name": "emptying interval when down",
+   "group": "beer",
+   "value": "random 1-4 s",
+   "source": "person: every 1-4 seconds"
+  },
+  {
+   "name": "stand again at",
+   "group": "beer",
+   "value": 0.667,
+   "unit": "of full",
+   "source": "person: until the gauge is 1/3 empty"
+  },
+  {
+   "name": "drink animation",
+   "group": "beer",
+   "value": 0.8,
+   "unit": "s",
+   "estimated": true
+  },
+  {
+   "name": "crouch",
+   "group": "controls",
+   "value": "hold C or Ctrl",
+   "estimated": true
+  },
+  {
+   "name": "crouch height",
+   "group": "player",
+   "value": 0.75,
+   "unit": "m",
+   "estimated": true
+  },
+  {
+   "name": "crouch speed",
+   "group": "player",
+   "value": 1.0,
+   "unit": "m/s",
+   "estimated": true
+  },
+  {
+   "name": "fountain light",
+   "group": "lighting",
+   "value": "always on",
+   "source": "person: fountain should always have light over it"
+  },
+  {
+   "name": "fountain light radius",
+   "group": "lighting",
+   "value": 2.6,
+   "unit": "m",
+   "estimated": true
+  },
+  {
+   "name": "beer respawn",
+   "group": "beer",
+   "value": "one drunk bottle returns every 20 s, up to 15",
+   "source": "person: beers slowly respawn to the same maximum (20 s estimated)"
+  },
+  {
+   "name": "sight range (grandma and police)",
+   "group": "trouble",
+   "value": 3.2,
+   "unit": "m",
+   "source": "person: 1/5 of a section (16 m)"
+  },
+  {
+   "name": "grandma trouble",
+   "group": "trouble",
+   "value": 0.5,
+   "source": "person: +50% if not in bed"
+  },
+  {
+   "name": "grandma checks bed every",
+   "group": "trouble",
+   "value": "25-45 s",
+   "estimated": true
+  },
+  {
+   "name": "grandma cooldown",
+   "group": "trouble",
+   "value": 6,
+   "unit": "s",
+   "estimated": true
+  },
+  {
+   "name": "police count",
+   "group": "police",
+   "value": "random 2 to 5 each game",
+   "source": "person"
+  },
+  {
+   "name": "police patrols",
+   "group": "police",
+   "value": "they share 11.5-62.5 m, each pacing an equal stretch (street only)",
+   "source": "person: not inside the house; layout estimated"
+  },
+  {
+   "name": "police look pattern",
+   "group": "police",
+   "value": "left or right for random 1-5 s",
+   "source": "person"
+  },
+  {
+   "name": "police speed",
+   "group": "police",
+   "value": 1.0,
+   "unit": "m/s",
+   "estimated": true
+  },
+  {
+   "name": "police see",
+   "group": "police",
+   "value": "lit player in front at street level: within 5.3 m, or 8 m when you are under a lamp; never while hidden behind a tree",
+   "source": "person: further range (amount estimated)"
+  },
+  {
+   "name": "police trouble rate",
+   "group": "police",
+   "value": "8%/s at 3.2 m up to 50%/s close",
+   "source": "person: quicker when closer; numbers estimated"
+  },
+  {
+   "name": "flashlight",
+   "group": "police",
+   "value": "on when out of the light, aimed the way he looks; 5.6 m, 25 deg",
+   "source": "person; size estimated"
+  },
+  {
+   "name": "shadows",
+   "group": "lighting",
+   "value": "flat on the pavement behind boxes, away from lamps, fountain light and flashlights",
+   "source": "person: shadows horizontal"
+  },
+  {
+   "name": "top-right text",
+   "group": "hud",
+   "value": "none (no screen number, no distance)",
+   "source": "person"
+  },
+  {
+   "name": "map strip",
+   "group": "hud",
+   "value": "grandma house segment bright yellow (blue while TV on); dots: grandma (pink, red going upstairs), 2 police (blue), you (white)",
+   "source": "person (player marker estimated)"
+  },
+  {
+   "name": "night gauge",
+   "group": "hud",
+   "value": "moon to sun; the night still to come is light blue, the night gone fills from blue to a light yellow, with a white \"now\" line",
+   "source": "person"
+  },
+  {
+   "name": "night length",
+   "group": "night",
+   "value": 180,
+   "unit": "s",
+   "source": "person: 3 minutes to daylight"
+  },
+  {
+   "name": "daylight",
+   "group": "night",
+   "value": "win if you are asleep in your bed (Q at the bed) when the sun rises",
+   "source": "person"
+  },
+  {
+   "name": "dawn starts",
+   "group": "night",
+   "value": 0.8,
+   "unit": "of the night",
+   "estimated": true
+  },
+  {
+   "name": "yellow bladder gauge",
+   "group": "hud",
+   "value": "under the red dot (bottle icon)",
+   "source": "person"
+  },
+  {
+   "name": "trouble gauge",
+   "group": "hud",
+   "value": "red, under the yellow gauge (police-light icon), 10 units; full = caught",
+   "source": "person (full = caught estimated)"
+  },
+  {
+   "name": "trouble drain",
+   "group": "trouble",
+   "value": "1 unit (10%) every 4 s",
+   "source": "person: slower (was every 2 s; unit size estimated)"
+  },
+  {
+   "name": "grandma check, in bed",
+   "group": "trouble",
+   "value": "trouble reset to 0",
+   "source": "person"
+  },
+  {
+   "name": "grandma check, not in bed",
+   "group": "trouble",
+   "value": "+50%",
+   "source": "person"
+  },
+  {
+   "name": "grandma pauses while pacing",
+   "group": "grandma",
+   "value": "every 2.5-6 s for 1.5-3.5 s",
+   "source": "person: pause more often (numbers estimated)"
+  },
+  {
+   "name": "grandma TV",
+   "group": "grandma",
+   "value": "sits in the armchair 25-45 s, blue TV screen; can't see you while watching",
+   "source": "person: watches TV for a longer period (numbers, distraction estimated)"
+  },
+  {
+   "name": "grandma activity after pacing 5-10 s",
+   "group": "grandma",
+   "value": "80% TV, 20% bed check",
+   "source": "person: watch TV more often (numbers estimated)"
+  },
+  {
+   "name": "street houses",
+   "group": "world",
+   "value": "3, each with a trellis, a daughter and a dad",
+   "source": "person: 3 or 4 two-storey houses, outside only"
+  },
+  {
+   "name": "trellis",
+   "group": "family",
+   "value": "directly under the daughter's window; climb with W (S to climb down), 1.2 m/s, to a 3.3 m ledge",
+   "source": "person: lattice under the window"
+  },
+  {
+   "name": "daughter",
+   "group": "family",
+   "value": "in all 3 houses; her light goes on for 17-35 s (15% longer) and off 8-15 s; while it is on she paces in her window but now and then (every 6-14 s, half the time) steps away out of view for 3-8 s; she can only be talked to when lit and in view",
+   "source": "person (timings estimated)"
+  },
+  {
+   "name": "talk",
+   "group": "family",
+   "value": "E when at least half the body is up at her window (climbing or on the ledge) while she's in view: bladder -8%/s, trouble -12%/s until she leaves the window",
+   "source": "person: half the body is enough (rates estimated)"
+  },
+  {
+   "name": "dad",
+   "group": "family",
+   "value": "in all 3 houses; sleeps (light off), gets up (light on) and paces his whole upper floor slowly; when up he sees you within a random 3.4-4.4 m (10-30% less than 4.9 m, re-rolled each time he gets up) of where he is if any part of you is above his ground floor; anger rises 400%/s, falls 3%/s; fully angry: +35% trouble and he may knock you down to the street, more likely the closer he is (3 per s near, 0.3 per s at 4.9 m)",
+   "source": "person: 15% less range, based on where he is; nearer = more likely to fall (rates estimated)"
+  },
+  {
+   "name": "talk key",
+   "group": "controls",
+   "value": "T",
+   "source": "person"
+  },
+  {
+   "name": "green bar",
+   "group": "family",
+   "value": "fills 3.9%/s while talking with the daughter (30% faster than before, ~26 s); full just stays full",
+   "source": "person: 30% faster"
+  },
+  {
+   "name": "police sighting",
+   "group": "family",
+   "value": "each new police sighting takes 1/4 of what's left of the green bar, draining slowly at 3%/s (3 s apart)",
+   "source": "person: affection reduces much slower (rate estimated)"
+  },
+  {
+   "name": "tv screen",
+   "group": "house",
+   "value": "blue when on",
+   "source": "person"
+  },
+  {
+   "name": "street loops",
+   "group": "world",
+   "value": "off the far end you come back to 9 m (outside grandma's door)",
+   "source": "person: loop back to the beginning (landing spot estimated)"
+  },
+  {
+   "name": "bushes",
+   "group": "world",
+   "value": "6 bushes (1.45 m tall, 1.9 m wide) at 10.6, 21.2, 35.4, 45.8, 54.5, 60.8 m, drawn in front of everything except lamps and police",
+   "source": "person: bushes instead of trees (size estimated)"
+  },
+  {
+   "name": "bush hiding",
+   "group": "police",
+   "value": "within 0.7 m of a bush at street level the police can't see you (unless you pee)",
+   "source": "person (width estimated)"
+  },
+  {
+   "name": "police lamp sight",
+   "group": "police",
+   "value": 8.0,
+   "unit": "m",
+   "source": "person: police see you under lamps like flashlights (distance estimated)"
+  },
+  {
+   "name": "bottle glow",
+   "group": "beer",
+   "value": "faint amber light, energy 0.3",
+   "source": "person: less light (amount estimated)"
+  },
+  {
+   "name": "climbing animation",
+   "group": "player",
+   "value": "hands reach up in turn, knees lift",
+   "source": "person"
+  },
+  {
+   "name": "pillow",
+   "group": "house",
+   "value": "flat (no circle)",
+   "source": "person"
+  },
+  {
+   "name": "police drawn",
+   "group": "police",
+   "value": "in front of the trees",
+   "source": "person"
+  },
+  {
+   "name": "map house lights",
+   "group": "hud",
+   "value": "each house on the map strip: left half = daughter's light, right half = dad's light (lit or dark)",
+   "source": "person"
+  },
+  {
+   "name": "grandma's stairs",
+   "group": "house",
+   "value": "always dark (room lights stop at the stairs)",
+   "source": "person"
+  },
+  {
+   "name": "grandma's front door",
+   "group": "house",
+   "value": "hangs right at the wall, no gap",
+   "source": "person"
+  },
+  {
+   "name": "pee key",
+   "group": "controls",
+   "value": "hold P behind a bush",
+   "source": "person: p should be the keyboard p"
+  },
+  {
+   "name": "pee rate",
+   "group": "beer",
+   "value": 0.015,
+   "unit": "gauge per second",
+   "source": "person: very slow (rate estimated)"
+  },
+  {
+   "name": "pee only behind bushes",
+   "group": "beer",
+   "value": true,
+   "source": "person"
+  },
+  {
+   "name": "puddle",
+   "group": "beer",
+   "value": "grows on the pavement at the bush while peeing, slowly dries",
+   "source": "person (sizes estimated)"
+  },
+  {
+   "name": "police pee sight",
+   "group": "police",
+   "value": "12 m in front, 5 m any direction, even when hidden; +60%/s trouble while watching",
+   "source": "person: very aware, long range (numbers estimated)"
+  },
+  {
+   "name": "street lamps drawn",
+   "group": "world",
+   "value": "in front of everything",
+   "source": "person"
+  },
+  {
+   "name": "grandma's door",
+   "group": "house",
+   "value": "swings open within 1.5 m of it, shuts again behind you (0.2 s)",
+   "source": "person (distances estimated)"
+  },
+  {
+   "name": "bottle size",
+   "group": "beer",
+   "value": "x0.7 to x1.45 of a standard bottle, random",
+   "source": "person: more varied in size (range estimated)"
+  },
+  {
+   "name": "bottle fullness",
+   "group": "beer",
+   "value": "20-100%, random; drinking adds size x fullness x 20% to the drunk gauge",
+   "source": "person: random fullness that equates to how drunk you get (range estimated)"
+  },
+  {
+   "name": "in-the-light dot",
+   "group": "hud",
+   "value": "removed",
+   "source": "person"
+  },
+  {
+   "name": "house window lights",
+   "group": "family",
+   "value": "only shown when you're within 5 m of the house",
+   "source": "person (distance estimated)"
+  },
+  {
+   "name": "different every game",
+   "group": "world",
+   "value": "police count, start spots and look pattern; each house's light and sleep timings; each dad's reach; bottle sizes and fullness",
+   "source": "person: actions different every time"
+  },
+  {
+   "name": "title screen",
+   "group": "hud",
+   "value": "shows the goal (drink, talk with the girls, make it through the night undetected) and the keys; any key starts; credit line \"Made with Godot and Claude\"",
+   "source": "person"
+  },
+  {
+   "name": "controls shown",
+   "group": "hud",
+   "value": "Walk A/D or arrows, Run Shift, Drink X, Talk T, Pee P, Sleep Q (at your bed)",
+   "source": "person: no sleep/wake, jump/climb, crouch, pause or restart listed"
+  },
+  {
+   "name": "pause",
+   "group": "controls",
+   "value": "removed",
+   "source": "person"
+  },
+  {
+   "name": "restart",
+   "group": "controls",
+   "value": "R still restarts after you win or get caught (not listed)",
+   "estimated": true
+  },
+  {
+   "name": "sleep",
+   "group": "controls",
+   "value": "at your bed: Q or crouching (S / Down / C / Ctrl / on-screen down button) lies you down asleep; Q or any move key gets you up",
+   "source": "person: crouching at the bed should sleep"
+  },
+  {
+   "name": "grandma bed check",
+   "group": "trouble",
+   "value": "she must find you asleep in your bed: asleep = trouble reset to 0, otherwise +50%",
+   "source": "person"
+  },
+  {
+   "name": "on-screen buttons",
+   "group": "controls",
+   "value": "left, right, run, drink, talk, pee, sleep, down (crouch / climb down), up (jump / climb) along the bottom; tap and hold on a phone, click and hold with a mouse",
+   "source": "person: playable on a phone and with keyboard and mouse"
+  },
+  {
+   "name": "mouse",
+   "group": "controls",
+   "value": "clicks act as touches on the on-screen buttons",
+   "source": "person"
+  },
+  {
+   "name": "title screen start",
+   "group": "controls",
+   "value": "any key, click or tap",
+   "source": "person"
+  },
+  {
+   "name": "settings file",
+   "group": "settings",
+   "value": "settings.json (40 values: drunkenness, trouble, girls, movement, police, grandma, night) read at start; in the web version settings.json next to the page overrides the built-in defaults when served from a website",
+   "source": "person: settings in an external JSON file"
+  },
+  {
+   "name": "live settings window",
+   "group": "settings",
+   "value": "web version: Settings button (top left) opens a separate window with sliders; changes apply to the running game at once; save / load settings.json; reset to defaults; web build is export/index.html with export/settings.json beside it",
+   "source": "person: separate interface to modify values on a running game"
+  },
+  {
+   "name": "beers to get fully drunk",
+   "group": "beer",
+   "value": 4,
+   "unit": "beers",
+   "source": "person: kept in settings.json (BEERS_TO_DRUNK)"
+  },
+  {
+   "name": "portrait layout",
+   "group": "screen",
+   "value": "upright phones: the street fills the top 56% of the screen, controls in a panel below",
+   "source": "person: readable portrait; 56% my choice"
+  },
+  {
+   "name": "touch movement (left thumb)",
+   "group": "controls",
+   "value": "arrow pad: left, right, up = jump/climb, down = crouch / sleep at bed; RUN toggle",
+   "source": "person: movement under the left thumb"
+  },
+  {
+   "name": "touch ACTION button (right thumb)",
+   "group": "controls",
+   "value": "one big button that changes: DRINK at a bottle, TALK at her window, PEE behind a bush, SLEEP at your bed, WAKE when asleep",
+   "source": "person: context-sensitive actions under the right thumb"
+  },
+  {
+   "name": "landscape zoom",
+   "group": "screen",
+   "value": 0.85,
+   "unit": "x (about 18.8 m of street visible instead of 16 m)",
+   "source": "person: more room to see the street; 0.85 my choice"
+  },
+  {
+   "name": "title screen",
+   "group": "screen",
+   "value": "big PLAY button, large text, touch and keyboard instructions, fits portrait and landscape",
+   "source": "person: readable portrait start screen"
+  },
+  {
+   "name": "web Settings button",
+   "group": "settings",
+   "value": "top left corner",
+   "source": "person: Settings button was far below the game"
+  }
+ ]
+}
