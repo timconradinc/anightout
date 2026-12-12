@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "game": "A Night Out",
+  "about": "Game settings. Change 'value' and reload the game, or use the Settings button in the web version to change them live.",
+  "settings": [
+    {
+      "key": "BEERS_TO_FILL",
+      "label": "Beers to fill the yellow gauge",
+      "unit": "beers",
+      "group": "Drunkenness",
+      "value": 5,
+      "min": 2,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "key": "BEERS_TO_DRUNK",
+      "label": "Beers to get fully drunk",
+      "unit": "beers",
+      "group": "Drunkenness",
+      "value": 4.0,
+      "min": 1,
+      "max": 12,
+      "step": 0.5
+    },
+    {
+      "key": "WOBBLE_START",
+      "label": "Unsteady from",
+      "unit": "of gauge",
+      "group": "Drunkenness",
+      "value": 0.1,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+    },
+    {
+      "key": "WOBBLE_STRENGTH",
+      "label": "Sway strength",
+      "unit": "",
+      "group": "Drunkenness",
+      "value": 0.85,
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "key": "DRUNK_ACCEL_FACTOR",
+      "label": "Legs respond (when fully drunk)",
+      "unit": "x normal",
+      "group": "Drunkenness",
+      "value": 0.45,
+      "min": 0.1,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "key": "STUMBLE_RATE",
+      "label": "Stumbles per second (fully drunk)",
+      "unit": "/s",
+      "group": "Drunkenness",
+      "value": 0.35,
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "key": "BLADDER_DECAY_BEERS",
+      "label": "Sobers up by",
+      "unit": "beers per step",
+      "group": "Drunkenness",
+      "value": 0.5,
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "key": "BLADDER_DECAY_MIN_S",
+      "label": "Sober-up step every (shortest)",
+      "unit": "s",
+      "group": "Drunkenness",
+      "value": 4.0,
+      "min": 0.5,
+      "max": 30.0,
+      "step": 0.5
+    },
+    {
+      "key": "BLADDER_DECAY_MAX_S",
+      "label": "Sober-up step every (longest)",
+      "unit": "s",
+      "group": "Drunkenness",
+      "value": 8.0,
+      "min": 0.5,
+      "max": 30.0,
+      "step": 0.5
+    },
+    {
+      "key": "PEE_RATE",
+      "label": "Peeing lowers the gauge by",
+      "unit": "per s",
+      "group": "Drunkenness",
+      "value": 0.015,
+      "min": 0.0,
+      "max": 0.2,
+      "step": 0.005
+    },
+    {
+      "key": "COLLAPSE_EMPTY_MIN_S",
+      "label": "When down: empties every (shortest)",
+      "unit": "s",
+      "group": "Drunkenness",
+      "value": 1.0,
+      "min": 0.2,
+      "max": 10.0,
+      "step": 0.1
+    },
+    {
+      "key": "COLLAPSE_EMPTY_MAX_S",
+      "label": "When down: empties every (longest)",
+      "unit": "s",
+      "group": "Drunkenness",
+      "value": 4.0,
+      "min": 0.2,
+      "max": 10.0,
+      "step": 0.1
+    },
+    {
+      "key": "STAND_AGAIN_AT",
+      "label": "Stands up again at",
+      "unit": "of gauge",
+      "group": "Drunkenness",
+      "value": 0.666667,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+    },
+    {
+      "key": "BOTTLE_RESPAWN_S",
+      "label": "A bottle comes back every",
+      "unit": "s",
+      "group": "Drunkenness",
+      "value": 20.0,
+      "min": 2.0,
+      "max": 120.0,
+      "step": 1.0
+    },
+    {
+      "key": "TROUBLE_DECAY_PER_S",
+      "label": "Trouble drains by",
+      "unit": "per s",
+      "group": "Trouble",
+      "value": 0.025,
+      "min": 0.0,
+      "max": 0.2,
+      "step": 0.005
+    },
+    {
+      "key": "GRANDMA_TROUBLE",
+      "label": "Grandma finds you out",
+      "unit": "+ trouble",
+      "group": "Trouble",
+      "value": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "key": "DAD_TROUBLE",
+      "label": "Dad gets you",
+      "unit": "+ trouble",
+      "group": "Trouble",
+      "value": 0.35,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "key": "POLICE_TROUBLE_FAR",
+      "label": "Police see you (far)",
+      "unit": "per s",
+      "group": "Trouble",
+      "value": 0.08,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+    },
+    {
+      "key": "POLICE_TROUBLE_NEAR",
+      "label": "Police see you (close)",
+      "unit": "per s",
+      "group": "Trouble",
+      "value": 0.5,
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.01
+    },
+    {
+      "key": "POLICE_PEE_TROUBLE",
+      "label": "Police see you peeing",
+      "unit": "per s",
+      "group": "Trouble",
+      "value": 0.6,
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    {
+      "key": "GREEN_RATE",
+      "label": "Green bar fills while talking",
+      "unit": "per s",
+      "group": "Girls",
+      "value": 0.039,
+      "min": 0.0,
+      "max": 0.2,
+      "step": 0.001
+    },
+    {
+      "key": "GREEN_POLICE_CUT",
+      "label": "Police sighting takes",
+      "unit": "of green bar",
+      "group": "Girls",
+      "value": 0.25,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "key": "GREEN_CUT_SPEED",
+      "label": "...draining at",
+      "unit": "per s",
+      "group": "Girls",
+      "value": 0.03,
+      "min": 0.005,
+      "max": 0.5,
+      "step": 0.005
+    },
+    {
+      "key": "DAD_SIGHT_M",
+      "label": "Dad's sight (before random 10-30% less)",
+      "unit": "m",
+      "group": "Girls",
+      "value": 4.9,
+      "min": 0.5,
+      "max": 12.0,
+      "step": 0.1
+    },
+    {
+      "key": "DAD_ANGER_RISE",
+      "label": "Dad's anger rises",
+      "unit": "per s",
+      "group": "Girls",
+      "value": 4.0,
+      "min": 0.1,
+      "max": 10.0,
+      "step": 0.1
+    },
+    {
+      "key": "DAD_ANGER_DECAY",
+      "label": "Dad's anger falls",
+      "unit": "per s",
+      "group": "Girls",
+      "value": 0.03,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+    },
+    {
+      "key": "DAD_KNOCK_RATE_NEAR",
+      "label": "Knock-down chance (dad close)",
+      "unit": "per s",
+      "group": "Girls",
+      "value": 3.0,
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.1
+    },
+    {
+      "key": "DAD_KNOCK_RATE_FAR",
+      "label": "Knock-down chance (dad far)",
+      "unit": "per s",
+      "group": "Girls",
+      "value": 0.3,
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.1
+    },
+    {
+      "key": "WALK_SPEED_M",
+      "label": "Walk speed",
+      "unit": "m/s",
+      "group": "Movement",
+      "value": 2.5,
+      "min": 0.5,
+      "max": 8.0,
+      "step": 0.1
+    },
+    {
+      "key": "RUN_SPEED_M",
+      "label": "Run speed",
+      "unit": "m/s",
+      "group": "Movement",
+      "value": 5.0,
+      "min": 0.5,
+      "max": 12.0,
+      "step": 0.1
+    },
+    {
+      "key": "JUMP_HEIGHT_M",
+      "label": "Jump height",
+      "unit": "m",
+      "group": "Movement",
+      "value": 1.1,
+      "min": 0.2,
+      "max": 3.0,
+      "step": 0.05
+    },
+    {
+      "key": "GRAVITY_M",
+      "label": "Gravity",
+      "unit": "m/s2",
+      "group": "Movement",
+      "value": 9.81,
+      "min": 1.0,
+      "max": 30.0,
+      "step": 0.1
+    },
+    {
+      "key": "CLIMB_SPEED_M",
+      "label": "Climb speed",
+      "unit": "m/s",
+      "group": "Movement",
+      "value": 1.2,
+      "min": 0.2,
+      "max": 5.0,
+      "step": 0.1
+    },
+    {
+      "key": "POLICE_SPEED_M",
+      "label": "Police walk speed",
+      "unit": "m/s",
+      "group": "Police",
+      "value": 1.0,
+      "min": 0.1,
+      "max": 5.0,
+      "step": 0.1
+    },
+    {
+      "key": "POLICE_SIGHT_M",
+      "label": "Police sight",
+      "unit": "m",
+      "group": "Police",
+      "value": 5.333333,
+      "min": 0.5,
+      "max": 20.0,
+      "step": 0.1
+    },
+    {
+      "key": "POLICE_LAMP_SIGHT_M",
+      "label": "Police sight when you're under a lamp",
+      "unit": "m",
+      "group": "Police",
+      "value": 8.0,
+      "min": 0.5,
+      "max": 30.0,
+      "step": 0.5
+    },
+    {
+      "key": "PEE_SIGHT_M",
+      "label": "Police notice peeing from",
+      "unit": "m",
+      "group": "Police",
+      "value": 12.0,
+      "min": 0.5,
+      "max": 40.0,
+      "step": 0.5
+    },
+    {
+      "key": "GRANDMA_SPEED_M",
+      "label": "Grandma's walk speed",
+      "unit": "m/s",
+      "group": "Grandma",
+      "value": 0.7,
+      "min": 0.1,
+      "max": 3.0,
+      "step": 0.05
+    },
+    {
+      "key": "GRANDMA_TV_CHANCE",
+      "label": "Chance she watches TV (else checks bed)",
+      "unit": "",
+      "group": "Grandma",
+      "value": 0.8,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+    },
+    {
+      "key": "NIGHT_LENGTH_S",
+      "label": "Length of the night",
+      "unit": "s",
+      "group": "Night",
+      "value": 180.0,
+      "min": 30.0,
+      "max": 900.0,
+      "step": 10.0
+    }
+  ]
+}

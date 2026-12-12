@@ -3,5 +3,3 @@ shots/
 
 .DS_Store
 /build_tools/web_export/
-/export/index.html
-/export/settings.json
