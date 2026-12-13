@@ -191,6 +191,9 @@ func _ready() -> void:
 	splash = CanvasLayer.new()
 	splash.set_script(SplashScript)
 	add_child(splash)
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("document.getElementById('restart-button')?.setAttribute('hidden','')", true)
+		splash.started.connect(func(): JavaScriptBridge.eval("document.getElementById('restart-button')?.removeAttribute('hidden')", true))
 	if self_test_path == "" and screenshot_path == "":
 		splash.call_deferred("show_splash")
 	elif _arg_value("--title") != "":
@@ -515,10 +518,10 @@ func _process(_delta: float) -> void:
 	hud.set_bladder(player.bladder, T.WOBBLE_START, player.collapsed)
 	hud.set_trouble(trouble, caught)
 	sky.queue_redraw()   # twinkling stars
-	_poll_web_settings(_delta)
+	var web_restart := _poll_web_settings(_delta)
 	fx.queue_redraw()
 
-	if Input.is_action_just_pressed("restart") and self_test_path == "":
+	if (web_restart or Input.is_action_just_pressed("restart")) and self_test_path == "":
 		get_tree().reload_current_scene()
 		return
 
@@ -2032,17 +2035,18 @@ func apply_settings(vals: Dictionary) -> int:
 
 ## Web version: pick up settings from the page (settings.json beside the HTML, or the live
 ## Settings window) a few times a second.
-func _poll_web_settings(delta: float) -> void:
+func _poll_web_settings(delta: float) -> bool:
 	if not OS.has_feature("web"):
-		return
+		return false
 	web_poll -= delta
 	if web_poll > 0.0:
-		return
+		return false
 	web_poll = 0.25
 	var s = JavaScriptBridge.eval("window.__takePendingSettings ? window.__takePendingSettings() : ''", true)
 	if s is String and s != "":
 		var n := apply_settings_json(JSON.parse_string(s))
 		print("Settings applied: %d values" % n)
+	return bool(JavaScriptBridge.eval("window.takeRestart?.()", true))
 
 
 # ---------------------------------------------------------------- screen shape
@@ -2073,7 +2077,7 @@ func apply_layout(view: Vector2) -> void:
 	sky.size = view
 	sky.queue_redraw()
 	var web := OS.has_feature("web")
-	hud.layout(view, portrait, game_h, 140.0 if web else 16.0, not portrait)
+	hud.layout(view, portrait, game_h, 140.0 if web else 16.0, not portrait and not TouchScript.has_touch_screen())
 	touch.layout(view, portrait, game_h)
 	splash.layout(view)
 

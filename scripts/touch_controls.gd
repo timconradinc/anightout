@@ -22,6 +22,8 @@ const CONTEXTS := {
 var buttons: Array = []           # the movement pad (TouchScreenButtons with actions)
 var action_btn: TouchScreenButton
 var run_btn: TouchScreenButton
+var jump_btn: TouchScreenButton
+var crouch_btn: TouchScreenButton
 var panel: Control                # portrait control panel background
 var context := ""
 var run_on := false
@@ -43,6 +45,8 @@ func _ready() -> void:
 		buttons.append(b)
 	run_btn = _make_button("", "run")
 	run_btn.pressed.connect(_toggle_run)
+	jump_btn = _make_button("jump", "jump")
+	crouch_btn = _make_button("crouch", "crouch")
 	action_btn = _make_button("", "action")
 	set_context("")
 	layout(Vector2(T.SCREEN_W, T.SCREEN_H), false, T.SCREEN_H)
@@ -74,6 +78,8 @@ func button_for(action: String) -> TouchScreenButton:
 			return b
 	if action_btn.action == action:
 		return action_btn
+	if crouch_btn.action == action:
+		return crouch_btn
 	return null
 
 
@@ -119,23 +125,33 @@ func layout(view: Vector2, is_portrait: bool, game_h: float) -> void:
 	portrait = is_portrait
 	if portrait:
 		var ph := view.y - game_h
-		pad_size = clampf(minf(view.x * 0.17, ph * 0.22), 90.0, 170.0)
-		action_r = clampf(minf(view.x * 0.17, ph * 0.22), 80.0, 160.0)
+		pad_size = minf(view.x * 0.16, ph * 0.26)
+		action_r = pad_size * 0.86
 		var cy := game_h + ph * 0.52
 		_place_pad(Vector2(pad_size * 1.65 + 20.0, cy))
-		action_btn.position = Vector2(view.x - action_r - 50.0, cy)
+		action_btn.position = Vector2(view.x * 0.77, cy + pad_size * 0.6)
 		panel.position = Vector2(0, game_h)
 		panel.size = Vector2(view.x, ph)
 	else:
-		pad_size = 92.0
-		action_r = 78.0
-		_place_pad(Vector2(pad_size * 1.6 + 16.0, view.y - pad_size * 1.6 - 16.0))
-		action_btn.position = Vector2(view.x - action_r - 40.0, view.y - action_r - 40.0)
+		pad_size = minf(116.0, view.y * 0.15)
+		action_r = pad_size * 0.75
+		# Keep the top of the pad below the bedroom floor on wide phones.
+		var origin := Vector2(pad_size * 0.5 + 28.0, view.y - pad_size * 0.5 - 32.0)
+		var step := pad_size * 1.08
+		buttons[0].position = origin
+		buttons[1].position = origin + Vector2(step, 0)
+		buttons[2].position = origin + Vector2(0, -step)
+		buttons[3].position = origin + Vector2(step, -step)
+		run_btn.position = origin + Vector2(2 * step, 0)
+		action_btn.position = Vector2(view.x - pad_size * 1.35, view.y - action_r - 32.0)
 		panel.position = Vector2.ZERO
 		panel.size = Vector2.ZERO
-	for b in buttons + [run_btn]:
+	var row_y := action_btn.position.y - action_r - pad_size * 0.65
+	jump_btn.position = Vector2(action_btn.position.x + pad_size * 0.56, row_y)
+	crouch_btn.position = Vector2(action_btn.position.x - pad_size * 0.56, row_y)
+	for b in buttons + [run_btn, jump_btn, crouch_btn]:
 		var shape := RectangleShape2D.new()
-		shape.size = Vector2(pad_size, pad_size) * (0.75 if b == run_btn else 1.0)
+		shape.size = Vector2(pad_size, pad_size)
 		b.shape = shape
 		b.queue_redraw()
 	var circle := CircleShape2D.new()
@@ -171,21 +187,27 @@ func _draw_button(b: TouchScreenButton) -> void:
 	var kind: String = b.get_meta("kind")
 	var down := b.is_pressed()
 	var font := ThemeDB.fallback_font
-	var alpha := 0.9 if portrait else 0.6
+	var alpha := 0.95
 	if kind == "action":
 		var on := action_btn.action != ""
-		var fill := Color(0.30, 0.75, 0.40, 0.55 if down else 0.38) if on else Color(1, 1, 1, 0.08)
+		var fill := Color(0.09, 0.45, 0.29, 0.92) if on else Color(0.06, 0.09, 0.19, 0.64)
+		if down and on:
+			fill = fill.lightened(0.24)
 		b.draw_circle(Vector2.ZERO, action_r, fill)
 		b.draw_arc(Vector2.ZERO, action_r, 0, TAU, 48, Color(1, 1, 1, alpha), 3.0, true)
-		var label: String = CONTEXTS[context][0] if CONTEXTS.has(context) else "-"
-		var fs := int(action_r * (0.26 if context == "restart" else 0.34))
+		var label: String = CONTEXTS[context][0] if CONTEXTS.has(context) else "ACTION"
+		var fs := int(action_r * (0.25 if context == "restart" else 0.34))
 		b.draw_string(font, Vector2(-action_r, fs * 0.35), label, HORIZONTAL_ALIGNMENT_CENTER, action_r * 2.0, fs, Color(1, 1, 1, alpha))
 		return
-	var s := pad_size * (0.75 if kind == "run" else 1.0)
+	var s := pad_size
 	var r := Rect2(-Vector2(s, s) / 2.0, Vector2(s, s))
 	var lit := down or (kind == "run" and run_on)
-	b.draw_rect(r, Color(1, 1, 1, 0.34 if lit else 0.12))
-	b.draw_rect(r, Color(1, 1, 1, alpha * 0.8), false, 2.0)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.16, 0.43, 0.66, 0.94) if lit else Color(0.13, 0.17, 0.30, 0.96 if portrait else 0.70)
+	style.set_corner_radius_all(int(s * 0.19))
+	style.set_border_width_all(2)
+	style.border_color = Color(0.72, 0.81, 1, 0.8)
+	b.draw_style_box(style, r)
 	var col := Color(1, 1, 1, alpha)
 	var a := s * 0.2
 	match kind:
@@ -197,6 +219,6 @@ func _draw_button(b: TouchScreenButton) -> void:
 			b.draw_colored_polygon(PackedVector2Array([Vector2(0, -a), Vector2(-a, a * 0.7), Vector2(a, a * 0.7)]), col)
 		"down":
 			b.draw_colored_polygon(PackedVector2Array([Vector2(0, a), Vector2(-a, -a * 0.7), Vector2(a, -a * 0.7)]), col)
-		"run":
-			var fs := int(s * 0.26)
-			b.draw_string(font, Vector2(-s / 2.0, fs * 0.35), "RUN", HORIZONTAL_ALIGNMENT_CENTER, s, fs, col)
+		"run", "jump", "crouch":
+			var fs := int(s * (0.20 if kind == "crouch" else 0.26))
+			b.draw_string(font, Vector2(-s / 2.0, fs * 0.35), kind.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, s, fs, col)

@@ -48,9 +48,9 @@ func _ready() -> void:
 	row.add_child(play)
 	box.add_child(row)
 	_text(21, Color(0.95, 0.95, 0.90),
-		"Touch: left thumb moves you - arrows to walk, up to jump or climb, down to crouch, RUN to run.  Right thumb: the big ACTION button does what fits - Drink, Talk, Pee (behind a bush), Sleep (at your bed).")
+		"Walk with the arrows. Tap RUN to toggle. Hold JUMP to climb, down to descend or CROUCH to sneak. Use the green button to drink, talk, sleep or wake. Hold it to pee behind a bush.")
 	_text(18, Color(0.75, 0.80, 0.92),
-		"Keyboard: A / D or arrows to walk, Shift run, W jump / climb, X drink, T talk, P pee, Q or crouch at your bed to sleep.")
+		"A/D walk • W jump/climb • S descend/crouch • Arrow keys work like WASD • Space jump • Shift run • C/Ctrl crouch • X drink • T talk • Hold P to pee • Q sleep/wake • R restart")
 	_text(16, Color(0.70, 0.74, 0.88), "Made with Godot and Claude")
 	layout(Vector2(T.SCREEN_W, T.SCREEN_H))
 
@@ -75,7 +75,7 @@ func layout(view: Vector2) -> void:
 	var margin := view.x * (0.07 if portrait else 0.12)
 	box.position = Vector2(margin, 0)
 	box.size = Vector2(view.x - 2.0 * margin, view.y)
-	var k := 1.35 if portrait else 1.0          # bigger text on a phone held upright
+	var k := clampf(view.y / 1120.0, 1.1, 1.35) if portrait else 1.0
 	for t in texts:
 		var l: Label = t[0]
 		l.custom_minimum_size = Vector2(view.x - 2.0 * margin, 0)
@@ -83,7 +83,7 @@ func layout(view: Vector2) -> void:
 		l.add_theme_font_size_override("font_size", int(t[1] * k))
 	play.custom_minimum_size = Vector2(minf(view.x * 0.6, 460.0), 120.0 if portrait else 96.0)
 	play.add_theme_font_size_override("font_size", 56 if portrait else 46)
-	box.add_theme_constant_override("separation", 30 if portrait else 14)
+	box.add_theme_constant_override("separation", 24 if portrait else 14)
 	call_deferred("_fit", view)
 
 

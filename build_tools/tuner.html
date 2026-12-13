@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Night Out - live settings</title>
 <style>
 body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #141a2e; color: #eee; margin: 0; padding: 0 16px 16px; }
@@ -17,6 +18,13 @@ button { background: #2b3a66; color: #fff; border: 1px solid #4a5a90; border-rad
 button:hover { background: #3a4c82; }
 .status { font-size: 12px; color: #8f8; }
 .warn { color: #f99; font-size: 13px; margin-top: 20px; }
+@media (max-width: 540px), (pointer: coarse) {
+  .bar { z-index: 1; }
+  button, .row input { min-height: 44px; box-sizing: border-box; }
+  .row { grid-template-columns: minmax(0,1fr) 84px; font-size: 15px; }
+  .row > div { grid-column: 1 / -1; }
+  .row input[type=range], .row input[type=number] { width: 100%; margin: 0; font-size: 16px; }
+}
 </style>
 </head>
 <body>

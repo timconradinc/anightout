@@ -128,13 +128,31 @@ settings_js = """
     b.title = 'Open the live settings window';
     b.style.cssText = 'position:fixed;left:8px;top:8px;z-index:10;' +
       'font:13px system-ui,sans-serif;color:#fff;background:rgba(40,55,100,.75);border:1px solid rgba(255,255,255,.5);' +
-      'border-radius:6px;padding:5px 12px;cursor:pointer';
+      'border-radius:9px;padding:5px 9px;min-height:44px;cursor:pointer';
     b.onclick = function () {
       window.openSettings();
       const c = document.getElementById('canvas');
       if (c) c.focus();
     };
     document.body.appendChild(b);
+    if (navigator.maxTouchPoints || 'ontouchstart' in window) {
+      const restart = b.cloneNode(false);
+      restart.id = 'restart-button';
+      restart.hidden = true;
+      restart.title = restart.textContent = 'Restart';
+      restart.style.left = '84px';
+      let pendingRestart = false;
+      window.takeRestart = function () {
+        const requested = pendingRestart;
+        pendingRestart = false;
+        return requested;
+      };
+      restart.onclick = function () {
+        pendingRestart = confirm('Restart this night and return to the title screen?');
+        document.getElementById('canvas').focus();
+      };
+      document.body.appendChild(restart);
+    }
   });
 })();
 </script>
