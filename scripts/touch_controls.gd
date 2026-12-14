@@ -7,6 +7,7 @@ const NEARBY := {"talk":"interact", "sleep":"sleep_q", "wake":"sleep_q", "pee":"
 
 var buttons: Array[TouchScreenButton] = []
 var wheel := {}
+var pending := {}
 var run_btn: TouchScreenButton
 var replay: TouchScreenButton
 var context := ""
@@ -31,6 +32,8 @@ func _ready() -> void:
 		buttons.append(button)
 	for action in RING:
 		wheel[action] = _make_button(action, action)
+		if action in ["drink", "interact"]:
+			wheel[action].pressed.connect(_arm.bind(action))
 	run_btn = _make_button("", "run")
 	run_btn.pressed.connect(_toggle_run)
 	replay = _make_button("restart", "restart")
@@ -61,6 +64,14 @@ func _make_button(action: String, kind: String) -> TouchScreenButton:
 	b.draw.connect(_draw_button.bind(b))
 	add_child(b)
 	return b
+
+
+func _arm(action: String) -> void:
+	pending[action] = true
+
+
+func wants_action(action: String) -> bool:
+	return Input.is_action_just_pressed(action) or (pending.get(action, false) and wheel[action].is_pressed())
 
 
 func button_for(action: String) -> TouchScreenButton:
@@ -117,6 +128,10 @@ func layout(view: Vector2, upright: bool) -> void:
 			_toggle_run()
 		return
 	radius = minf(view.y * 0.083, view.x * 0.05)
+	if has_touch_screen() and OS.has_feature("web"):
+		var height := float(JavaScriptBridge.eval("window.innerHeight", true))
+		if height > 0:
+			radius = maxf(radius, minf(minf(view.y * 0.098, view.x * 0.052), 24.0 * view.y / height))
 	var gap := radius * 2.12
 	var hub := view - Vector2(gap + radius * 1.42, gap + radius * 1.48)
 	var left := Vector2(gap + radius * 1.42, view.y - radius * 1.48)

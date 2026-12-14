@@ -53,8 +53,12 @@ func _ready() -> void:
 		"A/D walk • W jump/climb • S descend/crouch • Arrow keys work like WASD • Space jump • Shift run • C/Ctrl crouch • X drink • T talk • Hold P to pee • Q sleep/wake • R restart")
 	_text(16, Color(0.70, 0.74, 0.88), "Made with Godot and Claude")
 	if preload("res://scripts/touch_controls.gd").has_touch_screen():
+		texts[1][0].text = "Sneak out, collect drinks and talk at windows. Avoid the police and watchful dads."
+		texts[2][0].text = "Be asleep when Grandma checks and before sunrise."
+		texts[3][0].text = "Move with your left thumb. Tap RUN to toggle. Hold JUMP to climb, down to descend. Hold DRINK near bottles, TALK at windows or PEE behind a bush. Tap SLEEP at home."
 		texts[4][0].hide()
-		texts[3][1] = 26
+		for i in [1, 2, 3]:
+			texts[i][1] = 32
 	layout(Vector2(T.SCREEN_W, T.SCREEN_H))
 
 
@@ -85,6 +89,8 @@ func layout(view: Vector2) -> void:
 		l.size = Vector2(view.x - 2.0 * margin, 0)   # wrap at this width even while hidden
 		l.add_theme_font_size_override("font_size", int(t[1] * k))
 	play.custom_minimum_size = Vector2(minf(view.x * 0.6, 460.0), 120.0 if portrait else 96.0)
+	if not texts[4][0].visible:
+		play.custom_minimum_size.y = 128.0
 	play.add_theme_font_size_override("font_size", 56 if portrait else 46)
 	box.add_theme_constant_override("separation", 24 if portrait else 14)
 	call_deferred("_fit", view)

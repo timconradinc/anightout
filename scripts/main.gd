@@ -546,8 +546,8 @@ func _take_screenshot() -> void:
 func _physics_process(delta: float) -> void:
 	if self_test_path != "" and not finished:
 		_self_test_step(delta)
-	if Input.is_action_just_pressed("drink") and not caught:
-		try_drink()
+	if touch.wants_action("drink") and not caught and not won and try_drink():
+		touch.pending.erase("drink")
 	if not caught and not won:
 		trouble = maxf(trouble - T.TROUBLE_DECAY_PER_S * delta, 0.0)   # drains 1 unit every 2 s
 	# Peeing is only possible behind a bush; it leaves a puddle there
@@ -839,8 +839,9 @@ func _update_family(delta: float) -> void:
 	# E at her window while her light is on and she's in view: talk. Both gauges drain and the
 	# green bar fills until she walks out of view (or her light goes off).
 	var wh := window_house()
-	if not talking and Input.is_action_just_pressed("interact") and wh != null and wh.girl_in_view() \
+	if not talking and touch.wants_action("interact") and wh != null and wh.girl_in_view() \
 			and not player.sleeping and not player.collapsed:
+		touch.pending.erase("interact")
 		talking = true
 		talk_house = wh
 		talk_time = 0.0
@@ -1007,15 +1008,19 @@ func _draw_fx() -> void:
 	elif window_house() != null and window_house().girl_in_view() and not player.sleeping:
 		var pos := player.get_global_transform_with_canvas() * Vector2(-24, -125)
 		var font := ThemeDB.fallback_font
-		fx.draw_string_outline(font, pos, "T: talk", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Color(0.04, 0.05, 0.14))
-		fx.draw_string(font, pos, "T: talk", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1.0, 0.75, 0.85))
+		var hint := "Tap TALK" if touch.active else "T: talk"
+		var size := 32 if touch.active else 16
+		fx.draw_string_outline(font, pos, hint, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 6, Color(0.04, 0.05, 0.14))
+		fx.draw_string(font, pos, hint, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(1.0, 0.75, 0.85))
 	if player.can_drink():
 		var b := nearest_bottle()
 		if b:
 			var pos := b.get_global_transform_with_canvas() * Vector2(-30, -125)
 			var font := ThemeDB.fallback_font
-			fx.draw_string_outline(font, pos, "X: drink", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Color(0.04, 0.05, 0.14))
-			fx.draw_string(font, pos, "X: drink", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1.0, 0.92, 0.55))
+			var hint := "Tap DRINK" if touch.active else "X: drink"
+			var size := 32 if touch.active else 16
+			fx.draw_string_outline(font, pos, hint, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 6, Color(0.04, 0.05, 0.14))
+			fx.draw_string(font, pos, hint, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(1.0, 0.92, 0.55))
 
 
 # ---------------------------------------------------------------- self-test

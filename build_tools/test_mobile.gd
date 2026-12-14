@@ -58,4 +58,20 @@ func _check() -> void:
 		quit(1)
 		return
 	print("PASS rotation")
+	# Begin holding Drink before reaching a bottle, then walk into range.
+	game._place_player(8.0)
+	var before: int = game.bottles_left()
+	_finger(pad.button_for("drink"), 1, true)
+	for i in 4:
+		await physics_frame
+	_finger(pad.button_for("move_right"), 0, true)
+	for i in 100:
+		await physics_frame
+	_finger(pad.button_for("move_right"), 0, false)
+	_finger(pad.button_for("drink"), 1, false)
+	if game.bottles_left() != before - 1:
+		push_error("Holding DRINK while walking must collect exactly one bottle")
+		quit(1)
+		return
+	print("PASS hold DRINK while moving")
 	quit()

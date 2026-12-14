@@ -143,7 +143,7 @@ settings_js = """
       restart.style.left = 'auto';
       restart.style.right = 'max(8px, env(safe-area-inset-right))';
       const style = document.createElement('style');
-      style.textContent = '@media (orientation: portrait) { #settings-button, #restart-button { display:none } }';
+      style.textContent = 'canvas { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; touch-action:none } @media (orientation: portrait) { #settings-button, #restart-button { display:none } }';
       document.head.appendChild(style);
       let pendingRestart = false;
       window.takeRestart = function () {
