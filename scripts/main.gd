@@ -1065,14 +1065,8 @@ func _self_test_step(delta: float) -> void:
 			touch.set_active(true)          # test: on-screen controls on (as on a touch screen)
 			var real_view := get_viewport().get_visible_rect().size
 			apply_layout(Vector2(720, 1560))            # a phone held upright
-			var pad_in_panel := true
-			for b in touch.buttons + [touch.action_btn, touch.run_btn]:
-				if b.position.y < game_h or b.position.y > 1560 or b.position.x < 0 or b.position.x > 720:
-					pad_in_panel = false
-			var left_ok: bool = touch.buttons[0].position.x < 360 and touch.action_btn.position.x > 360
-			_record("portrait_layout", portrait and game_h > 1560 * 0.5 and zoom > 1.1 and pad_in_panel and left_ok
-				and touch.panel.size.y > 600 and splash.play.custom_minimum_size.x >= 400 and splash.play.custom_minimum_size.y >= 110 and not hud.help.visible,
-				"phone upright: the street fills the top %.0f%% at %.1fx, controls sit in a panel below (movement left, ACTION right), big PLAY button on the start screen" % [game_h / 1560.0 * 100.0, zoom])
+			_record("portrait_rotation", touch.rotate_prompt.visible and get_tree().paused and not touch.run_btn.visible,
+				"upright phones show a rotation prompt and pause gameplay")
 			apply_layout(Vector2(1280, 720))            # a landscape screen
 			var seen_m := 1280.0 / zoom / T.PX_PER_M
 			_record("landscape_more_street", not portrait and seen_m > 17.5,
@@ -1168,11 +1162,11 @@ func _self_test_step(delta: float) -> void:
 				player.decay_timer = maxf(player.decay_timer, 1.0)   # test: no natural drop in this instant
 				st_ctx["drink"] = touch_context() == "drink"
 				touch.set_context(touch_context())
-				_touch(touch.action_btn.position, true)          # the right-thumb ACTION button says DRINK
+				_touch(touch.button_for("drink").position, true)          # tap DRINK on the wheel
 				_go(71)
 		71:
 			if st_stage_time > 0.05 and st_stage_time < 0.1:
-				_touch(touch.action_btn.position, false)
+				_touch(touch.button_for("drink").position, false)
 			if st_stage_time > 0.2:
 				trouble = 0.0
 				grandma_trouble_total = 0.0
@@ -1264,8 +1258,8 @@ func _self_test_step(delta: float) -> void:
 				for a in ["move_left", "move_right", "jump", "sleep"]:
 					if not acts.has(a):
 						all_ok = false
-				_record("touch_buttons", all_ok and touch.action_btn != null and touch.run_btn != null,
-					"left-thumb pad (left, right, up = jump/climb, down = crouch/sleep, RUN) and a right-thumb ACTION button")
+				_record("touch_buttons", all_ok and touch.wheel.size() == 6 and touch.run_btn != null,
+					"left direction pad and six wheel actions around RUN")
 				_record("touch_walk", walked > 0.8, "holding the on-screen right arrow with a finger walked the figure %.1f m" % walked)
 				st_once = false
 				_go(96)
@@ -1486,19 +1480,18 @@ func _self_test_step(delta: float) -> void:
 				_place_player(T.TREES_M[1])
 				st_bladder_before = player.bladder
 				player.decay_timer = 10.0
+				_touch(touch.button_for("pee").position, true)
 				_go(271)
 		271:  # behind a bush: pees, the yellow gauge drops slowly, a puddle appears
-			Input.action_press("pee")
 			if st_stage_time > 2.0:
 				st_ctx["pee"] = touch_context() == "pee"
 				var dropped: float = st_bladder_before - player.bladder
 				_record("pee_behind_bush", player.peeing and dropped > 0.02 and dropped < 0.04 and puddles[1] > 0.2,
-					"held F behind a bush: peeing, the yellow gauge dropped very slowly (%.1f%% in 2 s) and a puddle formed" % [dropped * 100.0])
+					"held PEE behind a bush: peeing, the yellow gauge dropped very slowly (%.1f%% in 2 s) and a puddle formed" % [dropped * 100.0])
 				trouble = 0.0
 				_place_cop(T.TREES_M[1] + 9.0, -1.0)
 				_go(272)
 		272:  # a policeman 9 m away (well beyond his usual sight) spots the peeing even behind the bush
-			Input.action_press("pee")
 			if st_stage_time < 0.15:
 				st_trouble_mark = trouble
 			elif st_stage_time > 0.65:
@@ -1508,11 +1501,10 @@ func _self_test_step(delta: float) -> void:
 				_place_cop(T.TREES_M[1] + 4.0, 1.0)
 				_go(273)
 		273:  # ...and one close by notices even while looking the other way
-			Input.action_press("pee")
 			if st_stage_time < 0.15:
 				st_trouble_mark = trouble
 			elif st_stage_time > 0.65:
-				Input.action_release("pee")
+				_touch(touch.button_for("pee").position, false)
 				_record("police_spot_peeing_nearby", trouble > st_trouble_mark + 0.1,
 					"a policeman 4 m away, looking the other way, still notices someone peeing")
 				trouble = 0.0
@@ -1575,15 +1567,17 @@ func _self_test_step(delta: float) -> void:
 				trouble = 0.5
 				green = 0.0
 				green_cut_pending = 0.0
-				_tap("interact")
+				_touch(touch.button_for("interact").position, true)
 				_go(52)
 			elif st_stage_time > 10.0:
 				_record("talk_to_girl", false, "she never came into view (at %.1f m)" % family_house.girl_x)
 				_go(53)
 		52:  # talking: bladder and trouble both drain
+			if touch.button_for("interact").is_pressed():
+				_touch(touch.button_for("interact").position, false)
 			if st_stage_time > 1.5:
 				_record("talk_to_girl", talking and player.climbing and player.bladder < 0.09 and trouble < 0.47 and green > 0.03,
-					"half way up the trellis (%.2f m, half the body at her window) pressed E: talking; bladder 10%% -> %.0f%%, trouble 50%% -> %.0f%%, green bar 0%% -> %.1f%%" % [h, player.bladder * 100.0, trouble * 100.0, green * 100.0])
+					"half way up the trellis (%.2f m, half the body at her window) tapped TALK: talking; bladder 10%% -> %.0f%%, trouble 50%% -> %.0f%%, green bar 0%% -> %.1f%%" % [h, player.bladder * 100.0, trouble * 100.0, green * 100.0])
 				_record("green_faster", absf(T.GREEN_RATE - 0.039) < 0.0001 and green > 0.05,
 					"the green bar fills 30%% faster: %.1f%% per second while talking" % [T.GREEN_RATE * 100.0])
 				green = 0.99
@@ -1846,8 +1840,8 @@ func _self_test_step(delta: float) -> void:
 				for k in ["drink", "talk", "pee", "sleep", "wake"]:
 					if not st_ctx.get(k, false):
 						ctx_ok = false
-				_record("touch_action_button", ctx_ok,
-					"the right-thumb ACTION button changes with the situation: DRINK at a bottle (used to drink one), TALK at her window, PEE behind a bush, SLEEP at the bed, WAKE when asleep %s" % str(st_ctx))
+				_record("touch_wheel", ctx_ok,
+					"the wheel highlights nearby actions: DRINK at a bottle (used to drink one), TALK at her window, PEE behind a bush, SLEEP at the bed, WAKE when asleep %s" % str(st_ctx))
 				st_once = false
 				st_trouble_mark = float(grandma.checks)
 				grandma.start_visit()
@@ -2051,24 +2045,24 @@ func _poll_web_settings(delta: float) -> bool:
 
 # ---------------------------------------------------------------- screen shape
 
-## Portrait phones get a portrait-shaped view; landscape screens a landscape one. Either
-## way the view stretches to fill the window ("expand"), then everything is laid out.
 func _on_resize() -> void:
 	var win := DisplayServer.window_get_size()
-	var is_portrait := win.y > int(win.x * 1.05)
-	get_tree().root.content_scale_size = Vector2i(720, 1280) if is_portrait else Vector2i(1280, 720)
+	var upright := win.y > win.x
+	get_tree().root.content_scale_size = Vector2i(720, 1280) if upright else Vector2i(1280, 720)
 	apply_layout(get_viewport().get_visible_rect().size)
 
 
-## Lay out the camera, HUD, touch controls and title screen for a view of this size.
 func apply_layout(view: Vector2) -> void:
 	portrait = view.y > view.x
+	var was_upright: bool = touch.rotate_prompt.visible
+	touch.layout(view, portrait)
 	if portrait:
-		game_h = round(view.y * 0.56)              # the street on top, controls below
-		zoom = game_h / T.SCREEN_H                  # the whole street height fills that part
-	else:
-		game_h = view.y
-		zoom = view.y / T.SCREEN_H * T.LANDSCAPE_ZOOM   # a bit zoomed out: more street to see
+		get_tree().paused = true
+		return
+	if was_upright:
+		get_tree().paused = splash.visible
+	game_h = view.y
+	zoom = view.y / T.SCREEN_H * T.LANDSCAPE_ZOOM
 	camera.zoom = Vector2(zoom, zoom)
 	# put the bottom of the street (y = SCREEN_H) at the bottom of the street area
 	cam_y = T.SCREEN_H - (game_h - view.y / 2.0) / zoom
@@ -2078,11 +2072,12 @@ func apply_layout(view: Vector2) -> void:
 	sky.queue_redraw()
 	var web := OS.has_feature("web")
 	hud.layout(view, portrait, game_h, 140.0 if web else 16.0, not portrait and not TouchScript.has_touch_screen())
-	touch.layout(view, portrait, game_h)
+	if TouchScript.has_touch_screen():
+		hud.sleep_label.text = "Zzz... Tap WAKE or move to get up"
 	splash.layout(view)
 
 
-## What the big touch ACTION button should do here.
+## Highlight a nearby action without changing any touch bindings.
 func touch_context() -> String:
 	if caught or won:
 		return "restart"

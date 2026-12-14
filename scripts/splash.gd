@@ -48,10 +48,13 @@ func _ready() -> void:
 	row.add_child(play)
 	box.add_child(row)
 	_text(21, Color(0.95, 0.95, 0.90),
-		"Walk with the arrows. Tap RUN to toggle. Hold JUMP to climb, down to descend or CROUCH to sneak. Use the green button to drink, talk, sleep or wake. Hold it to pee behind a bush.")
+		"Left thumb moves. Tap the wheel with your right thumb. Tap RUN to toggle, hold JUMP to climb or down to descend. Drink by a bottle, talk at a window and hold PEE behind a bush. Tap SLEEP at home and WAKE to get up.")
 	_text(18, Color(0.75, 0.80, 0.92),
 		"A/D walk • W jump/climb • S descend/crouch • Arrow keys work like WASD • Space jump • Shift run • C/Ctrl crouch • X drink • T talk • Hold P to pee • Q sleep/wake • R restart")
 	_text(16, Color(0.70, 0.74, 0.88), "Made with Godot and Claude")
+	if preload("res://scripts/touch_controls.gd").has_touch_screen():
+		texts[4][0].hide()
+		texts[3][1] = 26
 	layout(Vector2(T.SCREEN_W, T.SCREEN_H))
 
 
@@ -110,7 +113,7 @@ func show_splash(pause := true) -> void:
 
 
 func _start() -> void:
-	if not visible:
+	if not visible or get_viewport().get_visible_rect().size.aspect() < 1.0:
 		return
 	visible = false
 	get_tree().paused = false
@@ -118,7 +121,7 @@ func _start() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
+	if not visible or get_viewport().get_visible_rect().size.aspect() < 1.0:
 		return
 	if (event is InputEventKey and event.pressed and not event.echo) or (event is InputEventJoypadButton and event.pressed):
 		get_viewport().set_input_as_handled()

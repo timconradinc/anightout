@@ -21,9 +21,9 @@ func _check() -> void:
 	game.splash._start()
 	var pad = game.touch
 	pad.set_active(true)
-	for view in [Vector2(720, 1560), Vector2(720, 1280), Vector2(1280, 720), Vector2(1560, 720)]:
+	for view in [Vector2(1280, 720), Vector2(1560, 720)]:
 		game.apply_layout(view)
-		for action in ["jump", "crouch"]:
+		for action in ["drink", "interact", "pee", "sleep_q", "jump", "crouch"]:
 			var target = null
 			for button in pad.get_children():
 				if button is TouchScreenButton and button.action == action and button.position.x > view.x / 2:
@@ -40,8 +40,22 @@ func _check() -> void:
 			ok = ok and not Input.is_action_pressed(action) and Input.is_action_pressed("move_right")
 			_finger(move, 0, false)
 			if not ok or Input.is_action_pressed("move_right"):
+				print("paused=", paused, " viewport=",root.get_visible_rect(), " active=", pad.visible, " target=",target.visible, " move=",move.visible)
 				push_error("Multi-touch failed for " + action)
 				quit(1)
 				return
-		print("PASS movement with jump and crouch ", view)
+		print("PASS movement with all six wheel actions ", view)
+	_finger(pad.run_btn, 0, true)
+	_finger(pad.run_btn, 0, false)
+	game.apply_layout(Vector2(720, 1560))
+	if not paused or not pad.rotate_prompt.visible or Input.is_action_pressed("run"):
+		push_error("Rotation must pause and clear run")
+		quit(1)
+		return
+	game.apply_layout(Vector2(1560, 720))
+	if paused or pad.rotate_prompt.visible:
+		push_error("Landscape must resume")
+		quit(1)
+		return
+	print("PASS rotation")
 	quit()

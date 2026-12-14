@@ -13,7 +13,7 @@ func _check_replays() -> void:
 		var game = current_scene
 		game.splash._start()
 		game.touch.set_active(true)
-		game.apply_layout(Vector2(720, 1280) if outcome != "sunrise_loss" else Vector2(1280, 720))
+		game.apply_layout(Vector2(1560, 720) if outcome != "sunrise_loss" else Vector2(1280, 720))
 		game.apply_settings({"WALK_SPEED_M": 5.0})
 		var speed: float = game.player.walk_speed
 		game.touch._toggle_run()
@@ -22,7 +22,7 @@ func _check_replays() -> void:
 		game.stayed_out = outcome == "sunrise_win"
 		await process_frame
 		await process_frame
-		var button = game.touch.action_btn
+		var button = game.touch.replay
 		var label = game.hud.caught_label if game.caught else game.hud.day_label
 		if button.action != "restart" or not label.visible or not label.text.contains("Tap PLAY AGAIN"):
 			push_error("Missing replay control after " + outcome)

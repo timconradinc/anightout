@@ -140,7 +140,7 @@ func show_win(on: bool) -> void:
 
 ## Place everything for a screen of size `view`. In portrait the street is the top `game_h`.
 func layout(view: Vector2, portrait: bool, game_h: float, help_left: float, show_help: bool) -> void:
-	panel_x = view.x - 300.0
+	panel_x = (view.x - 280.0) / 2.0 if not show_help else view.x - 300.0
 	minimap.position = Vector2(panel_x, 16)
 	night_gauge.position = Vector2(panel_x + 22, 40)
 	gauge.position = Vector2(panel_x + 26, 72)

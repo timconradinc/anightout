@@ -140,7 +140,11 @@ settings_js = """
       restart.id = 'restart-button';
       restart.hidden = true;
       restart.title = restart.textContent = 'Restart';
-      restart.style.left = '84px';
+      restart.style.left = 'auto';
+      restart.style.right = 'max(8px, env(safe-area-inset-right))';
+      const style = document.createElement('style');
+      style.textContent = '@media (orientation: portrait) { #settings-button, #restart-button { display:none } }';
+      document.head.appendChild(style);
       let pendingRestart = false;
       window.takeRestart = function () {
         const requested = pendingRestart;
